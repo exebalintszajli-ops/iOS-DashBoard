@@ -1,0 +1,26 @@
+name: IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Kicsomagolás
+        run: unzip -o iphone.zip
+      - name: XcodeGen
+        run: brew install xcodegen
+      - name: Fordítás
+        run: |
+          xcodegen generate
+          xcodebuild -project OBDMuszerfal.xcodeproj -target OBDMuszerfal -sdk iphoneos -configuration Release \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: IPA csomagolás
+        run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/OBDMuszerfal.app Payload/
+          zip -qr OBD_Muszerfal.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OBD_Muszerfal
+          path: OBD_Muszerfal.ipa

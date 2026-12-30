@@ -1,0 +1,42 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{display:flex;gap:8px;padding:8px}
+select,button,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--trk);border-radius:10px;padding:10px}
+header select{flex:1;min-width:0}
+#status{color:var(--dim);font-size:13px;padding:0 12px 6px}
+#alarm{background:#b3261e;color:#fff;padding:8px 12px;display:none;white-space:pre-line}
+main{flex:1;overflow:auto;padding:0 8px 12px}
+section{display:none}section.on{display:block}
+section button,section input,section textarea{width:100%;margin-top:8px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#grid canvas{width:100%;display:block;background:var(--card);border-radius:12px}
+nav{display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:12px 0;font-size:13px;color:var(--dim);white-space:nowrap}
+nav button.on{color:var(--ac)}
+pre{white-space:pre-wrap;font:15px/1.45 inherit;padding:10px 4px;-webkit-user-select:text;user-select:text}
+.row{padding:9px 4px;border-bottom:1px solid var(--trk)}
+h3{color:var(--ac);font-size:16px;margin-top:18px}
+#graph{width:100%;height:170px;background:var(--card);border-radius:12px}
+dialog{margin:auto;width:88%;max-height:75%;overflow:auto;background:var(--card);color:var(--tx);border:1px solid var(--trk);border-radius:14px;padding:14px}
+dialog::backdrop{background:#000a}dialog button{width:100%;margin-top:8px;background:var(--bg)}
+</style></head><body>
+<header><select id="car"><option>VW Polo 1.2 BME (2007)</option><option>Opel Corsa C 1.2 Z12XE (2003)</option></select><button id="conn">Csatlakozás</button></header>
+<div id="status">Nincs kapcsolat</div><div id="alarm"></div>
+<main>
+<section class="on"><div id="grid"></div><pre style="color:var(--dim);font-size:13px">Hosszan nyomva egy műszert kicserélheted.</pre>
+<button id="theme">Téma választása</button><button id="defaults">Alapértelmezett műszerek</button></section>
+<section><canvas id="graph"></canvas><button id="logb">Naplózás indítása (CSV)</button><div id="list"><pre>Csatlakozás után itt jelenik meg minden adat.</pre></div></section>
+<section><button id="bCodes">Hibakódok olvasása</button><button id="bHealth">Motor-állapotfelmérés</button><pre id="health"></pre>
+<button id="bReport">Diagnosztikai riport megosztása</button><button id="bFreeze">Freeze frame</button><button id="bReady">Műszaki vizsga előtti ellenőrzés</button>
+<button id="bClear">Hibakódok törlése</button><pre id="codes"></pre><pre style="color:var(--dim);font-size:12px">Csak a motorvezérlő (OBD-II) kódjai. ABS és légzsák nem olvasható.</pre></section>
+<section><pre id="trip" style="font-size:20px"></pre><button id="bReset">Útszámláló nullázása</button><input id="price" inputmode="numeric" placeholder="Benzinár (Ft/liter)">
+<h3>Durrogás (hang, a motorhoz nem nyúl)</h3><button id="pops">Durrogás: KI</button><button id="style"></button><pre id="rpmTxt"></pre><input id="rpm" type="range" min="1500" max="4500" step="100"><button id="test">Hangpróba</button></section>
+<section><h3 id="carName"></h3><pre id="notes"></pre><textarea id="note" rows="4" placeholder="Saját szervizjegyzet"></textarea></section>
+</main>
+<nav></nav><dialog id="dlg"></dialog>
+<script src="data.js"></script><script src="core.js"></script><script src="webble.js"></script><script src="ui.js"></script>
+</body></html>
